@@ -1,0 +1,35 @@
+# Dev Weekends Level 0. Course-owned file. Do not change it: the course checks that it is unchanged.
+name: Level 0
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Runs on every push. It writes your checklist and never fails.
+  site-checklist:
+    name: site-checklist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Write the checklist
+        continue-on-error: true
+        run: node .github/level0/check-site.mjs
+
+  # Runs only when you start it by hand: Actions tab, Level 0, Run workflow.
+  # It fails if anything on the list is not done.
+  capstone:
+    name: capstone
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check everything, including your live site
+        run: node .github/level0/check-site.mjs --strict --live
