@@ -52,3 +52,7 @@ git push -u origin main
 The live URL follows this format:
 
 `https://YOUR-USERNAME.github.io/my-site/`
+
+This project is published at:
+
+`https://MadExecutor.github.io/my-site/`
