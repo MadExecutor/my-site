@@ -180,6 +180,15 @@ a {
   box-shadow: 14px 14px 0 var(--ink);
 }
 
+.profile-card img {
+  width: 190px;
+  height: 190px;
+  margin: 25px auto 20px;
+  border: 1px solid rgba(17, 24, 39, 0.38);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .profile-orbit {
   width: 190px;
   height: 190px;
